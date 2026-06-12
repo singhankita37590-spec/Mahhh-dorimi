@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 My Dorimi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0b0612;
+overflow-x:hidden;
+color:white;
+}
+
+/* 🌸 Glow Background */
+.glow{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,#ff4fa433,#000),
+radial-gradient(circle at bottom,#ff8ad622,#000);
+z-index:-2;
+}
+
+/* ⭐ Stars */
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-3;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.07);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.1);
+padding:40px;
+border-radius:25px;
+max-width:900px;
+box-shadow:0 0 70px rgba(255,80,170,0.25);
+}
+
+h1{
+font-size:3.5rem;
+background:linear-gradient(90deg,#ff5fb3,#ffd1f0,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+p{
+opacity:0.85;
+margin-top:15px;
+line-height:1.8;
+}
+
+/* SECTIONS */
+.section{
+padding:100px 20px;
+max-width:1000px;
+margin:auto;
+}
+
+.title{
+font-size:2.3rem;
+margin-bottom:20px;
+color:#ff9bd6;
+}
+
+/* BUTTON */
+button{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+margin-top:20px;
+background:linear-gradient(90deg,#ff4fa3,#ff9bd6);
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* GAME BUTTON */
+#noBtn{
+position:relative;
+}
+
+/* VIDEO */
+video{
+width:100%;
+border-radius:15px;
+margin-top:15px;
+}
+
+/* LETTER */
+.letter{
+display:none;
+margin-top:20px;
+padding:20px;
+background:rgba(255,255,255,0.08);
+border-radius:15px;
+border:1px solid rgba(255,255,255,0.1);
+line-height:1.8;
+}
+
+/* FADE */
+.fade{
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<canvas id="stars"></canvas>
+
+<!-- HERO -->
+<div class="hero">
+<div class="card">
+<h1>🌸 My Dorimi</h1>
+<p>For Aradhya ❤️<br>A friendship that doesn’t need explanations, only feelings.</p>
+</div>
+</div>
+
+<!-- COUNTER -->
+<div class="section fade">
+<div class="title">⏳ Friendship Counter</div>
+<div class="card">
+<h2 id="counter">Loading...</h2>
+<p>Since May 2025 ✨</p>
+</div>
+</div>
+
+<!-- VIDEO -->
+<div class="section fade">
+<div class="title">📹 Memory</div>
+<div class="card">
+<video controls>
+<source src="memory.mp4">
+</video>
+</div>
+</div>
+
+<!-- LETTER -->
+<div class="section fade">
+<div class="title">💌 A Small Letter</div>
+<div class="card">
+
+<button onclick="openLetter()">Open Letter 💖</button>
+
+<div id="letter" class="letter">
+
+Dear Aradhya,<br><br>
+
+I know you get upset sometimes over small things, and I also know you feel deeply about everything.  
+I understand that because I am also the same in many ways.
+
+Sometimes even small words hurt you, and sometimes even small things make me overthink too.  
+I guess that’s just how we are — a little sensitive, a little emotional.
+
+But I want you to know something simple:
+
+I never want you to feel alone in anything.
+
+And I also don’t want you to think that I will ever just leave or disappear.  
+That thought itself feels strange, because you matter in my life more than you probably realize.
+
+We may not always say everything perfectly, but the friendship we have is real. ❤️
+
+Always your Mahh Dorimi,
+<br>– Adarsh
+
+</div>
+
+</div>
+</div>
+
+<!-- GAME -->
+<div class="section fade">
+<div class="title">🎮 Fun Game</div>
+<div class="card">
+
+<h3>Do you want to leave me? 😈</h3>
+
+<button onclick="yes()">YES</button>
+<button id="noBtn" onmouseover="run()">NO ❤️</button>
+
+<p id="msg"></p>
+
+</div>
+</div>
+
+<script>
+
+/* ⭐ Stars */
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+
+for(let i=0;i<130;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="white";
+
+for(let s of stars){
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+
+s.y+=0.35;
+if(s.y>canvas.height) s.y=0;
+}
+
+requestAnimationFrame(animate);
+}
+animate();
+
+/* ⏳ Counter */
+const start=new Date("2025-05-01");
+
+setInterval(()=>{
+let now=new Date();
+let diff=Math.floor((now-start)/(1000*60*60*24));
+document.getElementById("counter").innerText=
+diff+" Days of Friendship ❤️";
+},1000);
+
+/* 💌 Letter */
+function openLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+/* 🎮 Game */
+function run(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.top=Math.random()*300+"px";
+btn.style.left=Math.random()*300+"px";
+}
+
+function yes(){
+document.getElementById("msg").innerText=
+"I knew it 😌💖";
+}
+
+/* ✨ Scroll animation */
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+obs.observe(el);
+});
+
+</script>
+
+</body>
+</html>
